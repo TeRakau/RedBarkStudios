@@ -34,3 +34,10 @@ Append one entry per session, newest last. Format:
 - Done: the contact form's action and AJAX fetch in index.html now use FormSubmit's random-string alias in place of the plain Gmail address.
 - Done: every public mention of the Gmail address (mailto links in index.html, privacy.html and terms.html, the JSON-LD email, and the form status messages) now uses hello@redbarkstudios.com, which Cloudflare Email Routing forwards to the same Gmail inbox. tests/contact.test.cjs expects the new address.
 - Found 2026-12-04: with the alias, FormSubmit's /ajax/ endpoint returns HTTP 500 when _subject contains an em dash (—). Tested one change at a time: _template=table, an empty _honey, the service field and the _blacklist all work. The subject now uses a plain hyphen. Not yet tested: non-ASCII characters typed into the message itself.
+
+
+## 2026-12-04 - Codex
+- Done: revised the public terms page with clearer project start, scope approval, 14-day in-scope defect fixes, client inactivity pause/closure, cancellation accounting, and 7-business-day refund processing.
+- Done: aligned Website Care pricing on the homepage and web-design page with the owner's stated $80/$100/$120 monthly rates; the written plan specifies exact price and included work.
+- Unfinished: changes are on a review branch and need owner review/merge before they appear on the live site; final terms should be reviewed by a Utah business attorney.
+- Watch out for: the client agreement or proposal must state how work completed before cancellation is valued and what each monthly service includes.
