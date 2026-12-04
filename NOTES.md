@@ -24,3 +24,8 @@ Append one entry per session, newest last. Format:
 - Done (Cloudflare, Security > Settings): Bot Fight Mode on, AI Labyrinth on, and AI Crawler and Agent access policies set to Training = Block, with Search and Agents left on Allow. This covers the bot settings listed as unfinished on 2026-11-29.
 - Unfinished: no rate-limit rule was added. The contact form posts straight to formsubmit.co, so a Cloudflare rate limit on the contact page would not stop form spam. The FormSubmit random-string endpoint is still the open item for that.
 - Watch out for: a new page needs the same CSP hosts, or its analytics beacon is blocked. Cloudflare SSL/TLS is already Full (strict).
+
+## 2026-12-03 - Claude (fonts and email)
+- Done: fonts are self-hosted. assets/fonts.css declares Bricolage Grotesque (variable, weights 400 to 800) and Inter (variable, weights 400 to 600) from the latin woff2 files in assets/fonts/. Every page links /assets/fonts.css and preloads the Bricolage file. The CSP is now font-src 'self', and fonts.googleapis.com is gone from style-src. The Google Fonts line was removed from privacy.html.
+- Done (Cloudflare): Email Routing forwards hello@redbarkstudios.com to redbarkstudios@gmail.com. The null MX and "v=spf1 -all" were replaced with Cloudflare's MX, SPF and DKIM records; DMARC p=reject is unchanged. Other addresses at the domain are dropped.
+- Watch out for: only the latin subset is hosted. The → and ☰ characters fall back to system fonts. A new page must link /assets/fonts.css.
