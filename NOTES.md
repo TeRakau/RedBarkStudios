@@ -21,5 +21,6 @@ Append one entry per session, newest last. Format:
 
 ## 2026-12-03 - Claude
 - Done: Cloudflare Web Analytics is on for redbarkstudios.com (automatic setup: Cloudflare injects the beacon at its edge, so there is no script tag in the HTML). The CSP on every page now allows https://static.cloudflareinsights.com in script-src and https://cloudflareinsights.com in connect-src. privacy.html says the site uses it.
-- Unfinished: Cloudflare bot settings from the 2026-11-29 entry are still for the owner to switch on.
+- Done (Cloudflare, Security > Settings): Bot Fight Mode on, AI Labyrinth on, and AI Crawler and Agent access policies set to Training = Block, with Search and Agents left on Allow. This covers the bot settings listed as unfinished on 2026-11-29.
+- Unfinished: no rate-limit rule was added. The contact form posts straight to formsubmit.co, so a Cloudflare rate limit on the contact page would not stop form spam. The FormSubmit random-string endpoint is still the open item for that.
 - Watch out for: a new page needs the same CSP hosts, or its analytics beacon is blocked. Cloudflare SSL/TLS is already Full (strict).
