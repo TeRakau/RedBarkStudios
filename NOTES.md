@@ -18,3 +18,8 @@ Append one entry per session, newest last. Format:
 - Done: added FormSubmit's _blacklist hidden field to the contact form so submissions with common spam phrases are dropped server-side.
 - Unfinished: FormSubmit's random-string endpoint (sent to the owner when the email was confirmed) would replace the plain email in the form action. FormSubmit's docs only show the AJAX endpoint with an email address, so test the random string with /ajax/ before switching the script.
 - Watch out for: keep the blacklist at 20 phrases or fewer (FormSubmit's recommendation) and avoid words real clients use, such as "SEO" on its own or "crypto".
+
+## 2026-12-03 - Claude
+- Done: Cloudflare Web Analytics is on for redbarkstudios.com (automatic setup: Cloudflare injects the beacon at its edge, so there is no script tag in the HTML). The CSP on every page now allows https://static.cloudflareinsights.com in script-src and https://cloudflareinsights.com in connect-src. privacy.html says the site uses it.
+- Unfinished: Cloudflare bot settings from the 2026-11-29 entry are still for the owner to switch on.
+- Watch out for: a new page needs the same CSP hosts, or its analytics beacon is blocked. Cloudflare SSL/TLS is already Full (strict).
