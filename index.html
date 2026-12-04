@@ -214,7 +214,7 @@
           </div>
           <div class="brandcard"><img src="assets/cedar-badge-lockup-on-light.svg" alt="Red Bark Studios"></div>
         </div>
-        <form id="form" action="https://formsubmit.co/redbarkstudios@gmail.com" method="POST">
+        <form id="form" action="https://formsubmit.co/e12b3a1a4eb34a93ddd5ee5849e789cd" method="POST">
           <input type="hidden" name="_subject" value="New project enquiry — Red Bark Studios">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -268,7 +268,7 @@ form.onsubmit=async e=>{
   const btn=form.querySelector('button');btn.disabled=true;say('','Sending…');
   try{
     const fd=new FormData(form);
-    const r=await fetch('https://formsubmit.co/ajax/redbarkstudios@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:fd});
+    const r=await fetch('https://formsubmit.co/ajax/e12b3a1a4eb34a93ddd5ee5849e789cd',{method:'POST',headers:{Accept:'application/json'},body:fd});
     const j=await r.json().catch(()=>({}));
     if(r.ok&&String(j.success)==='true'){say('ok',"Thanks — your message was submitted. If you don't hear back, please email redbarkstudios@gmail.com.");form.reset();newQ()}
     else say('err',(j.message?j.message+' ':'Something went wrong. ')+'You can also email redbarkstudios@gmail.com directly.');

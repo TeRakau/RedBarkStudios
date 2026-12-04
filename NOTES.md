@@ -29,3 +29,7 @@ Append one entry per session, newest last. Format:
 - Done: fonts are self-hosted. assets/fonts.css declares Bricolage Grotesque (variable, weights 400 to 800) and Inter (variable, weights 400 to 600) from the latin woff2 files in assets/fonts/. Every page links /assets/fonts.css and preloads the Bricolage file. The CSP is now font-src 'self', and fonts.googleapis.com is gone from style-src. The Google Fonts line was removed from privacy.html.
 - Done (Cloudflare): Email Routing forwards hello@redbarkstudios.com to redbarkstudios@gmail.com. The null MX and "v=spf1 -all" were replaced with Cloudflare's MX, SPF and DKIM records; DMARC p=reject is unchanged. Other addresses at the domain are dropped.
 - Watch out for: only the latin subset is hosted. The → and ☰ characters fall back to system fonts. A new page must link /assets/fonts.css.
+
+## 2026-12-03 - Claude (FormSubmit alias)
+- Done: the contact form's action and AJAX fetch in index.html now use FormSubmit's random-string alias in place of the plain Gmail address.
+- Watch out for: the Gmail address is still public in mailto links (index.html, privacy.html, terms.html), the JSON-LD and the form's error messages. hello@redbarkstudios.com now forwards to the same inbox and could replace it.
