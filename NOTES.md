@@ -33,3 +33,4 @@ Append one entry per session, newest last. Format:
 ## 2026-12-03 - Claude (FormSubmit alias)
 - Done: the contact form's action and AJAX fetch in index.html now use FormSubmit's random-string alias in place of the plain Gmail address.
 - Watch out for: the Gmail address is still public in mailto links (index.html, privacy.html, terms.html), the JSON-LD and the form's error messages. hello@redbarkstudios.com now forwards to the same inbox and could replace it.
+- Found 2026-12-04: with the alias, FormSubmit's /ajax/ endpoint returns HTTP 500 when _subject contains an em dash (—). Tested one change at a time: _template=table, an empty _honey, the service field and the _blacklist all work. The subject now uses a plain hyphen. Not yet tested: non-ASCII characters typed into the message itself.
