@@ -29,3 +29,8 @@ Append one entry per session, newest last. Format:
 - Done: fonts are self-hosted. assets/fonts.css declares Bricolage Grotesque (variable, weights 400 to 800) and Inter (variable, weights 400 to 600) from the latin woff2 files in assets/fonts/. Every page links /assets/fonts.css and preloads the Bricolage file. The CSP is now font-src 'self', and fonts.googleapis.com is gone from style-src. The Google Fonts line was removed from privacy.html.
 - Done (Cloudflare): Email Routing forwards hello@redbarkstudios.com to redbarkstudios@gmail.com. The null MX and "v=spf1 -all" were replaced with Cloudflare's MX, SPF and DKIM records; DMARC p=reject is unchanged. Other addresses at the domain are dropped.
 - Watch out for: only the latin subset is hosted. The → and ☰ characters fall back to system fonts. A new page must link /assets/fonts.css.
+
+## 2026-12-03 - Claude (FormSubmit alias)
+- Done: the contact form's action and AJAX fetch in index.html now use FormSubmit's random-string alias in place of the plain Gmail address.
+- Done: every public mention of the Gmail address (mailto links in index.html, privacy.html and terms.html, the JSON-LD email, and the form status messages) now uses hello@redbarkstudios.com, which Cloudflare Email Routing forwards to the same Gmail inbox. tests/contact.test.cjs expects the new address.
+- Found 2026-12-04: with the alias, FormSubmit's /ajax/ endpoint returns HTTP 500 when _subject contains an em dash (—). Tested one change at a time: _template=table, an empty _honey, the service field and the _blacklist all work. The subject now uses a plain hyphen. Not yet tested: non-ASCII characters typed into the message itself.

@@ -34,7 +34,7 @@ test('reports provider success or failure and re-enables submission', async () =
   for (const ok of [true, false]) {
     const state = setup({ ok, json: async () => ({ success: ok }) });
     await state.form.onsubmit({ preventDefault() {} });
-    assert.match(state.status.textContent, ok ? /message was submitted/ : /email redbarkstudios/);
+    assert.match(state.status.textContent, ok ? /message was submitted/ : /email hello@redbarkstudios.com/);
     assert.equal(state.button.disabled, false);
   }
 });
