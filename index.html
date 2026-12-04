@@ -28,7 +28,7 @@
 <meta name="twitter:image:alt" content="Red Bark Studios — Web Design &amp; Clipping, with the cedar badge logo">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Red Bark Studios","url":"https://redbarkstudios.com/","address":{"@type":"PostalAddress","addressLocality":"Layton","addressRegion":"UT","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Layton, Utah"},{"@type":"State","name":"Utah"},{"@type":"Country","name":"United States"}],"email":"redbarkstudios@gmail.com","logo":"https://redbarkstudios.com/assets/cedar-badge-mark-on-light.png","image":"https://redbarkstudios.com/assets/og-share.png","description":"Red Bark Studios builds fast, sharp websites and cuts long-form content into short-form clips that get views.","sameAs":["https://www.tiktok.com/@clippyton2","https://www.youtube.com/@Clippyton-n2h","https://www.instagram.com/clippyton/"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Red Bark Studios","url":"https://redbarkstudios.com/","address":{"@type":"PostalAddress","addressLocality":"Layton","addressRegion":"UT","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Layton, Utah"},{"@type":"State","name":"Utah"},{"@type":"Country","name":"United States"}],"email":"hello@redbarkstudios.com","logo":"https://redbarkstudios.com/assets/cedar-badge-mark-on-light.png","image":"https://redbarkstudios.com/assets/og-share.png","description":"Red Bark Studios builds fast, sharp websites and cuts long-form content into short-form clips that get views.","sameAs":["https://www.tiktok.com/@clippyton2","https://www.youtube.com/@Clippyton-n2h","https://www.instagram.com/clippyton/"]}
 </script>
 </head>
 <body>
@@ -203,7 +203,7 @@
           <span class="eyebrow">Contact</span>
           <h2>Let's make something that gets noticed.</h2>
           <p>Tell me a bit about your project and I'll get back to you within a day. Based in Layton, Utah, working with local businesses and clients anywhere online.</p>
-          <p style="color:var(--text);display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="18" height="18" style="flex:none;color:var(--ember)"><use href="#i-mail"/></svg><a href="mailto:redbarkstudios@gmail.com" id="email">redbarkstudios@gmail.com</a></p>
+          <p style="color:var(--text);display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="18" height="18" style="flex:none;color:var(--ember)"><use href="#i-mail"/></svg><a href="mailto:hello@redbarkstudios.com" id="email">hello@redbarkstudios.com</a></p>
           <div class="follow">
             <p>Follow Clippyton, the Red Bark Studios clipping channel</p>
             <div class="socials">
@@ -270,9 +270,9 @@ form.onsubmit=async e=>{
     const fd=new FormData(form);
     const r=await fetch('https://formsubmit.co/ajax/e12b3a1a4eb34a93ddd5ee5849e789cd',{method:'POST',headers:{Accept:'application/json'},body:fd});
     const j=await r.json().catch(()=>({}));
-    if(r.ok&&String(j.success)==='true'){say('ok',"Thanks — your message was submitted. If you don't hear back, please email redbarkstudios@gmail.com.");form.reset();newQ()}
-    else say('err',(j.message?j.message+' ':'Something went wrong. ')+'You can also email redbarkstudios@gmail.com directly.');
-  }catch(_){say('err','Could not send. Please email redbarkstudios@gmail.com directly.')}
+    if(r.ok&&String(j.success)==='true'){say('ok',"Thanks — your message was submitted. If you don't hear back, please email hello@redbarkstudios.com.");form.reset();newQ()}
+    else say('err',(j.message?j.message+' ':'Something went wrong. ')+'You can also email hello@redbarkstudios.com directly.');
+  }catch(_){say('err','Could not send. Please email hello@redbarkstudios.com directly.')}
   btn.disabled=false;
 };
 </script>
