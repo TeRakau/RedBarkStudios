@@ -40,3 +40,11 @@ Append one entry per session, newest last. Format:
 - Quick-check label on the contact form now stays on one line (PR "Keep the quick-check question on one line").
 - Work tiles now link to the top clip on each platform, picked by views on 2026-12-05: TikTok golf chip (9,000+), YouTube Fuggler short (1,400+), Instagram Dune: Awakening reel (600+). Swap them when better clips come along.
 - Still waiting on real reviews from the owner. Do not invent any.
+
+## 2026-12-06 (Claude)
+- Security: _config.yml keeps NOTES.md, AGENTS.md, CLAUDE.md, GEMINI.md and tests/ off the live site; added /.well-known/security.txt (expires 2027-12-05, renew it). Cloudflare: minimum TLS 1.2; HSTS on at the edge (12 months, includeSubDomains, no preload). GitHub ruleset "Protect main" already blocks force-push and deletion.
+- CSP connect-src now includes 'self' on every page. Before this, the Cloudflare Web Analytics beacon's POST to /cdn-cgi/rum was blocked, so analytics recorded nothing.
+- CSP keeps 'unsafe-inline' for scripts: Cloudflare's bot challenge injects a different inline script on each response.
+- Design: stats strip under the hero (numbers measured 2026-12-05: 9,047 TikTok views on one clip, PageSpeed mobile 99 performance / 97 accessibility / 92 best practices / 100 SEO), word-by-word caption animation in the hero phones, a free sample clip and free site review offer (form options + data-service links pre-select them), "Best value per clip" badge on Creator Clipping ($10/clip vs $12/clip in packs).
+- Fixes: red buttons and badges use --red2 for text contrast; .hero had no side padding below 1228px; logo images got width/height.
+- Pre-existing claim to check with the owner: clipping.html and web-design.html label a tier "Most popular".
