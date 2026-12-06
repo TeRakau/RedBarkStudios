@@ -34,3 +34,9 @@ Append one entry per session, newest last. Format:
 - Done: the contact form's action and AJAX fetch in index.html now use FormSubmit's random-string alias in place of the plain Gmail address.
 - Done: every public mention of the Gmail address (mailto links in index.html, privacy.html and terms.html, the JSON-LD email, and the form status messages) now uses hello@redbarkstudios.com, which Cloudflare Email Routing forwards to the same Gmail inbox. tests/contact.test.cjs expects the new address.
 - Found 2026-12-04: with the alias, FormSubmit's /ajax/ endpoint returns HTTP 500 when _subject contains an em dash (—). Tested one change at a time: _template=table, an empty _honey, the service field and the _blacklist all work. The subject now uses a plain hyphen. Not yet tested: non-ASCII characters typed into the message itself.
+
+## 2026-12-05 (Claude)
+- Gmail (redbarkstudios@gmail.com): added a filter so mail from submissions@formsubmit.co is never sent to Spam, and moved the two FormSubmit messages out of Spam.
+- Quick-check label on the contact form now stays on one line (PR "Keep the quick-check question on one line").
+- Work tiles now link to the top clip on each platform, picked by views on 2026-12-05: TikTok golf chip (9,000+), YouTube Fuggler short (1,400+), Instagram Dune: Awakening reel (600+). Swap them when better clips come along.
+- Still waiting on real reviews from the owner. Do not invent any.
