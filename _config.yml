@@ -1,0 +1,8 @@
+include:
+  - .well-known
+exclude:
+  - NOTES.md
+  - AGENTS.md
+  - CLAUDE.md
+  - GEMINI.md
+  - tests

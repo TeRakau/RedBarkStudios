@@ -6,7 +6,7 @@ The public website for Red Bark Studios (redbarkstudios.com): a static HTML, CSS
 
 - `index.html` (home and contact form), `web-design.html`, `clipping.html`, `privacy.html`, `terms.html`, `404.html`.
 - `assets/site.css` and `assets/site.js`: shared styles and script.
-- `CNAME`, `robots.txt`, `sitemap.xml`: domain and search settings. Keep `sitemap.xml` in step when pages are added or removed.
+- `CNAME`, `robots.txt`, `sitemap.xml`, `.well-known/security.txt`: domain, search and security contact settings. `_config.yml` keeps NOTES.md, AGENTS.md, CLAUDE.md, GEMINI.md and `tests/` off the live site; add any new internal file to its `exclude` list. Keep `sitemap.xml` in step when pages are added or removed.
 - `tests/contact.test.cjs`: tests the contact form script that is embedded in `index.html`.
 
 ## Build and test
