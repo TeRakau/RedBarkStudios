@@ -27,7 +27,7 @@ Append one entry per session, newest last. Format:
 
 ## 2026-12-03 - Claude (fonts and email)
 - Done: fonts are self-hosted. assets/fonts.css declares Bricolage Grotesque (variable, weights 400 to 800) and Inter (variable, weights 400 to 600) from the latin woff2 files in assets/fonts/. Every page links /assets/fonts.css and preloads the Bricolage file. The CSP is now font-src 'self', and fonts.googleapis.com is gone from style-src. The Google Fonts line was removed from privacy.html.
-- Done (Cloudflare): Email Routing forwards hello@redbarkstudios.com to redbarkstudios@gmail.com. The null MX and "v=spf1 -all" were replaced with Cloudflare's MX, SPF and DKIM records; DMARC p=reject is unchanged. Other addresses at the domain are dropped.
+- Done (Cloudflare): Email Routing forwards hello@redbarkstudios.com to the business Gmail inbox. The null MX and "v=spf1 -all" were replaced with Cloudflare's MX, SPF and DKIM records; DMARC p=reject is unchanged. Other addresses at the domain are dropped.
 - Watch out for: only the latin subset is hosted. The → and ☰ characters fall back to system fonts. A new page must link /assets/fonts.css.
 
 ## 2026-12-03 - Claude (FormSubmit alias)
@@ -36,7 +36,7 @@ Append one entry per session, newest last. Format:
 - Found 2026-12-04: with the alias, FormSubmit's /ajax/ endpoint returns HTTP 500 when _subject contains an em dash (—). Tested one change at a time: _template=table, an empty _honey, the service field and the _blacklist all work. The subject now uses a plain hyphen. Not yet tested: non-ASCII characters typed into the message itself.
 
 ## 2026-12-05 (Claude)
-- Gmail (redbarkstudios@gmail.com): added a filter so mail from submissions@formsubmit.co is never sent to Spam, and moved the two FormSubmit messages out of Spam.
+- Gmail (business inbox): added a filter so mail from submissions@formsubmit.co is never sent to Spam, and moved the two FormSubmit messages out of Spam.
 - Quick-check label on the contact form now stays on one line (PR "Keep the quick-check question on one line").
 - Work tiles now link to the top clip on each platform, picked by views on 2026-12-05: TikTok golf chip (9,000+), YouTube Fuggler short (1,400+), Instagram Dune: Awakening reel (600+). Swap them when better clips come along.
 - Still waiting on real reviews from the owner. Do not invent any.
@@ -48,3 +48,8 @@ Append one entry per session, newest last. Format:
 - Design: stats strip under the hero (numbers measured 2026-12-05: 9,047 TikTok views on one clip, PageSpeed mobile 99 performance / 97 accessibility / 92 best practices / 100 SEO), word-by-word caption animation in the hero phones, a free sample clip and free site review offer (form options + data-service links pre-select them), "Best value per clip" badge on Creator Clipping ($10/clip vs $12/clip in packs).
 - Fixes: red buttons and badges use --red2 for text contrast; .hero had no side padding below 1228px; logo images got width/height.
 - Pre-existing claim to check with the owner: clipping.html and web-design.html label a tier "Most popular".
+
+## 2026-12-06 (Claude, Google Business Profile)
+- The verified Google Business Profile is owned by the owner's personal Google account. Changes made (pending Google review at the time): street address hidden, service area set to Layton, Kaysville, Fruit Heights, Clearfield, Syracuse, Roy, Farmington, Ogden, Bountiful and Salt Lake City; primary category Website designer, extra category Video editing service; hours set to "Open with no main hours"; "RedBarkStudios" corrected to "Red Bark Studios" in the description and the post. The business Gmail account was invited as a Manager.
+- index.html JSON-LD sameAs now includes the Maps listing (https://maps.google.com/?cid=62730321243354551).
+- Removed the business Gmail address from this file. It is still in older commits of this public repo.
