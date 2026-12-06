@@ -53,3 +53,7 @@ Append one entry per session, newest last. Format:
 - The verified Google Business Profile is owned by the owner's personal Google account. Changes made (pending Google review at the time): street address hidden, service area set to Layton, Kaysville, Fruit Heights, Clearfield, Syracuse, Roy, Farmington, Ogden, Bountiful and Salt Lake City; primary category Website designer, extra category Video editing service; hours set to "Open with no main hours"; "RedBarkStudios" corrected to "Red Bark Studios" in the description and the post. The business Gmail account was invited as a Manager.
 - index.html JSON-LD sameAs now includes the Maps listing (https://maps.google.com/?cid=62730321243354551).
 - Removed the business Gmail address from this file. It is still in older commits of this public repo.
+
+## 2026-12-06 (Claude, thank-you page)
+- Added thanks.html (noindex, not in sitemap.xml). After FormSubmit confirms a send, the form script goes to /thanks.html, so Google Ads can use redbarkstudios.com/thanks.html as the "request received" page. tests/contact.test.cjs checks the redirect.
+- Google Ads only counts those visits if the Google tag is on the site. It is not installed: it is a third-party script, needs CSP changes and a privacy.html update, and the owner has not approved it yet.

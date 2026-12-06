@@ -15,7 +15,7 @@ function setup(response) {
   const clock = { now: () => 10000 };
   const context = { document: { getElementById: id => elements[id] }, Date: clock,
     Math: { floor: Math.floor, random: () => 0 }, FormData: class {},
-    fetch: async () => response };
+    fetch: async () => response, location: { assign: url => { form.navigatedTo = url; } } };
   vm.runInNewContext(script, context);
   clock.now = () => 14000;
   human.value = '4';
@@ -36,5 +36,6 @@ test('reports provider success or failure and re-enables submission', async () =
     await state.form.onsubmit({ preventDefault() {} });
     assert.match(state.status.textContent, ok ? /message was submitted/ : /email hello@redbarkstudios.com/);
     assert.equal(state.button.disabled, false);
+    assert.equal(state.form.navigatedTo, ok ? '/thanks.html' : undefined);
   }
 });
