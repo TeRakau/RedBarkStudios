@@ -280,7 +280,7 @@ form.onsubmit=async e=>{
     const fd=new FormData(form);
     const r=await fetch('https://formsubmit.co/ajax/e12b3a1a4eb34a93ddd5ee5849e789cd',{method:'POST',headers:{Accept:'application/json'},body:fd});
     const j=await r.json().catch(()=>({}));
-    if(r.ok&&String(j.success)==='true'){say('ok',"Thanks — your message was submitted. If you don't hear back, please email hello@redbarkstudios.com.");form.reset();newQ()}
+    if(r.ok&&String(j.success)==='true'){say('ok',"Thanks — your message was submitted. If you don't hear back, please email hello@redbarkstudios.com.");form.reset();newQ();location.assign('/thanks.html')}
     else say('err',(j.message?j.message+' ':'Something went wrong. ')+'You can also email hello@redbarkstudios.com directly.');
   }catch(_){say('err','Could not send. Please email hello@redbarkstudios.com directly.')}
   btn.disabled=false;
