@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formsubmit.co https://cloudflareinsights.com; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formsubmit.co https://cloudflareinsights.com; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -62,9 +62,16 @@
       <div class="tags"><span>Custom websites</span><span>Landing pages</span><span>Captioned clips</span><span>Content Rewards campaigns</span></div>
     </div>
     <div class="phones reveal" aria-hidden="true">
-      <div class="phone"><div class="bar"><b></b></div><div class="cap">He said <mark>WHAT</mark> on stream?!</div><div class="side"><i></i><i></i><i></i></div><div class="play"></div></div>
-      <div class="phone"><div class="bar"><b></b></div><div class="cap">The <mark>one</mark> habit that changed everything</div><div class="side"><i></i><i></i><i></i></div><div class="play"></div></div>
+      <div class="phone"><div class="bar"><b></b></div><div class="cap"><span style="--i:0">He</span> <span style="--i:1">said</span> <span style="--i:2"><mark>WHAT</mark></span> <span style="--i:3">on</span> <span style="--i:4">stream?!</span></div><div class="side"><i></i><i></i><i></i></div><div class="play"></div></div>
+      <div class="phone"><div class="bar"><b></b></div><div class="cap"><span style="--i:0">The</span> <span style="--i:1"><mark>one</mark></span> <span style="--i:2">habit</span> <span style="--i:3">that</span> <span style="--i:4">changed</span> <span style="--i:5">everything</span></div><div class="side"><i></i><i></i><i></i></div><div class="play"></div></div>
     </div>
+  </div>
+
+  <div class="wrap stats reveal">
+    <div><b>9,000+</b><span>views on a single TikTok clip</span></div>
+    <div><b>3</b><span>platforms covered: TikTok, Shorts and Reels</span></div>
+    <div><b>99/100</b><span>Google PageSpeed score for this site on mobile</span></div>
+    <div><b>1 day</b><span>to hear back about your project</span></div>
   </div>
 
   <section id="services">
@@ -85,6 +92,7 @@
             <li>Redesigns of outdated sites</li>
             <li>Hosting & domain setup help</li>
           </ul>
+          <a href="#contact" class="more" data-service="Free website review">Free review of your current site →</a>
           <a href="/web-design.html" class="more">Web design details & packages →</a>
         </article>
         <article class="svc reveal">
@@ -124,7 +132,8 @@
         <h2 style="font-size:clamp(32px,4vw,48px);margin-bottom:22px">Built for the views economy.</h2>
         <p>Clipping campaigns pay for performance — so every clip has to earn its spot in the feed. I find the moments worth watching, open with a hook in the first second, and caption everything so it lands with the sound off.</p>
         <p>Creators and brands: send me your long-form content and get back a steady stream of ready-to-post clips that follow your campaign's rules.</p>
-        <a href="#contact" class="btn btn-red" style="margin-top:8px">Book clipping →</a>
+        <p class="offer"><b>Not sure yet?</b> Send one long video and I'll cut a free sample clip, so you can judge the work before you pay.</p>
+        <a href="#contact" class="btn btn-red" style="margin-top:8px" data-service="Free sample clip">Get a free sample clip →</a>
       </div>
       <div class="reveal">
         <p style="color:var(--text);font-weight:600;margin-bottom:14px">Where the clips go</p>
@@ -155,7 +164,8 @@
           <p>Your site stays current, backed up and online.</p>
           <ul><li>Content updates & small edits</li><li>Regular backups</li><li>Uptime checks</li><li>Monthly summary of what was done</li></ul>
         </article>
-        <article class="svc reveal">
+        <article class="svc reveal featured">
+          <span class="badge">Best value per clip</span>
           <h3>Creator Clipping</h3>
           <p class="price">30 clips from <b>$300</b>/month</p>
           <p>A steady flow of short-form clips from your long-form content.</p>
@@ -178,7 +188,7 @@
         <a class="tile reveal" href="https://www.tiktok.com/@clippyton2/video/7712741901706759438" target="_blank" rel="noopener"><div class="thumb"><svg aria-hidden="true"><use href="#i-tt"/></svg></div><div class="meta"><h3>Golf chip shot</h3><p>TikTok · 9,000+ views</p></div></a>
         <a class="tile reveal" href="https://www.youtube.com/shorts/t8co9mb6M9A" target="_blank" rel="noopener"><div class="thumb"><svg aria-hidden="true"><use href="#i-yt"/></svg></div><div class="meta"><h3>Fuggler campaign clip</h3><p>YouTube Shorts · 1,400+ views</p></div></a>
         <a class="tile reveal" href="https://www.instagram.com/clippyton/reel/DgeWw3BBMlf/" target="_blank" rel="noopener"><div class="thumb"><svg aria-hidden="true"><use href="#i-ig"/></svg></div><div class="meta"><h3>Dune: Awakening campaign clip</h3><p>Instagram Reels · 600+ views</p></div></a>
-        <a class="tile reveal" href="/"><div class="thumb">redbarkstudios.com</div><div class="meta"><h3>This website</h3><p>Web design · Designed and built by Red Bark Studios</p></div></a>
+        <a class="tile reveal" href="/"><div class="thumb">redbarkstudios.com</div><div class="meta"><h3>This website</h3><p>Web design · Google PageSpeed 99 performance, 100 SEO on mobile</p></div></a>
       </div>
     </div>
   </section>
@@ -212,7 +222,7 @@
               <a href="https://www.youtube.com/@Clippyton-n2h" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg><span>YouTube</span></a>
             </div>
           </div>
-          <div class="brandcard"><img src="assets/cedar-badge-lockup-on-light.svg" alt="Red Bark Studios"></div>
+          <div class="brandcard"><img src="assets/cedar-badge-lockup-on-light.svg" width="360" height="240" alt="Red Bark Studios"></div>
         </div>
         <form id="form" action="https://formsubmit.co/e12b3a1a4eb34a93ddd5ee5849e789cd" method="POST">
           <input type="hidden" name="_subject" value="New project enquiry - Red Bark Studios">
@@ -225,7 +235,7 @@
             <label>Email<input name="email" type="email" required></label>
           </div>
           <label>What do you need?
-            <select name="service"><option>Website</option><option>Landing page</option><option>Clipping / clip pack</option><option>Custom multimedia</option><option>Monthly plan</option><option>Something else</option></select>
+            <select name="service"><option>Website</option><option>Landing page</option><option>Clipping / clip pack</option><option>Custom multimedia</option><option>Monthly plan</option><option>Free sample clip</option><option>Free website review</option><option>Something else</option></select>
           </label>
           <label>Project details<textarea name="message" required placeholder="Links, goals, timeline, budget…"></textarea></label>
           <label id="humanCheck" hidden><span>Quick check: what is <span id="hq"></span>?</span><input id="human" inputmode="numeric" autocomplete="off" style="max-width:120px"></label>
@@ -240,7 +250,7 @@
 
 <footer>
   <div class="wrap">
-    <img src="assets/cedar-rings-lockup-on-dark.svg" alt="Red Bark Studios">
+    <img src="assets/cedar-rings-lockup-on-dark.svg" width="480" height="330" alt="Red Bark Studios">
     <span>© <span id="yr"></span> Red Bark Studios. All rights reserved. Based in Layton, Utah.</span>
     <span>Web design &amp; short-form clipping · Clipping channel: Clippyton · <a href="/web-design.html" style="text-decoration:underline">Web design</a> · <a href="/clipping.html" style="text-decoration:underline">Clipping</a> · <a href="/privacy.html" style="text-decoration:underline">Privacy</a> · <a href="/terms.html" style="text-decoration:underline">Terms</a> · <a href="https://g.page/r/Cbc1WxLl3N4AEBM/review" target="_blank" rel="noopener" style="text-decoration:underline">Leave a review</a></span>
     <div class="socials">

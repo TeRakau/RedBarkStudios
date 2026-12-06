@@ -15,3 +15,5 @@ if('IntersectionObserver' in window){
   reveals.forEach(el=>io.observe(el));
   setTimeout(showAll,2500);
 }else showAll();
+const serviceSelect=document.querySelector('select[name="service"]');
+if(serviceSelect) document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{serviceSelect.value=a.dataset.service}));
