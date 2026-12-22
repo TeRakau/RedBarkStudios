@@ -16,4 +16,8 @@ if('IntersectionObserver' in window){
   setTimeout(showAll,2500);
 }else showAll();
 const serviceSelect=document.querySelector('select[name="service"]');
-if(serviceSelect) document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{serviceSelect.value=a.dataset.service}));
+if(serviceSelect){
+  document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{serviceSelect.value=a.dataset.service}));
+  const wanted=new URLSearchParams(location.search).get('service');
+  if([...serviceSelect.options].some(o=>o.value===wanted)) serviceSelect.value=wanted;
+}
