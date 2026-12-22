@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half Past Six (concept coffee shop site) — Red Bark Studios</title>
+<meta name="description" content="A sample coffee shop website designed and built by Red Bark Studios. The shop is invented.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="icon" href="/assets/cedar-badge-mark-on-dark.svg" type="image/svg+xml">
+<style>
+:root{--night:#17265c;--morning:#bfe0f2;--noon:#ffd045;--late:#ffb08a;--paper:#f7fafc;--coffee:#3b2018}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--night);font:17px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.time,.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1}
+a{color:inherit}
+:focus-visible{outline:3px solid #d9442b;outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.note{background:#0d1738;color:#fff;font-size:14px}
+.note .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-top:9px;padding-bottom:9px}
+.note a{padding:2px 0}
+.hero{background:var(--night);color:#fff;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:22px;padding-bottom:22px}
+.brand{font-size:24px;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:26px;font-weight:500}
+.top nav a{text-decoration:none;padding:8px 0}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.stage{display:grid;grid-template-columns:1fr minmax(0,500px);gap:40px;align-items:center;padding-top:34px;padding-bottom:76px}
+h1{font-size:clamp(46px,6.6vw,86px);text-wrap:balance}
+.stage p{font-size:19px;color:#d5def5;max-width:29em;margin:24px 0 30px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 22px;border-radius:8px;font-weight:600;text-decoration:none;background:var(--noon);color:var(--night)}
+.btn:hover{background:#fff}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #6f80bd}
+.btn.line:hover{background:#fff;color:var(--night)}
+.status{display:block;font-weight:600;margin-top:26px;min-height:1.6em}
+.cup{display:block;width:100%;height:auto}
+.hand{transform-box:view-box;transform-origin:260px 260px}
+.hour{transform:rotate(195deg)}
+.minute{transform:rotate(180deg)}
+@media (prefers-reduced-motion:no-preference){
+.hour{animation:hour 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+.minute{animation:minute 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+}
+@keyframes hour{from{transform:rotate(150deg)}}
+@keyframes minute{from{transform:rotate(-360deg)}}
+.lead{padding-top:84px;padding-bottom:44px}
+h2{font-size:clamp(36px,4.8vw,60px);text-wrap:balance}
+.lead p{max-width:36em;margin-top:18px}
+.slot{background:var(--c)}
+.slot .wrap{display:grid;grid-template-columns:260px 1fr 1.25fr;gap:36px;padding-top:46px;padding-bottom:50px}
+.time{font-size:72px;font-variant-numeric:tabular-nums}
+.slot.first{color:#fff}
+.slot h3{font-size:27px;margin-bottom:10px}
+.now{display:inline-block;margin-top:14px;padding:4px 11px;border-radius:6px;background:var(--night);color:#fff;font-size:14px;font-weight:600}
+.slot.first .now{background:var(--noon);color:var(--night)}
+.now[hidden]{display:none}
+.menu{list-style:none}
+.menu li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.menu li:first-child{padding-top:2px}
+.menu b{font-weight:600}
+.menu span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.know{padding-top:92px;padding-bottom:92px;display:grid;grid-template-columns:1fr 1.5fr;gap:44px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:30px 40px}
+dt{font-weight:600}
+.visit{background:var(--morning)}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding-top:80px;padding-bottom:80px;align-items:center}
+.hours{font-size:20px;margin-top:22px}
+.hours strong{display:block;font-weight:600}
+.spot{border:2px dashed var(--night);border-radius:12px;padding:34px}
+.spot h3{font-size:24px;margin-bottom:10px}
+footer{background:#0d1738;color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-top:44px;padding-bottom:44px}
+footer p{max-width:36em;color:#d5def5}
+footer strong{color:#fff;font-weight:600}
+@media (max-width:900px){
+.stage{grid-template-columns:1fr;gap:26px;padding-top:18px;padding-bottom:50px}
+.cup{max-width:400px;margin:0 auto}
+.slot .wrap{grid-template-columns:1fr;gap:20px;padding-top:36px;padding-bottom:38px}
+.know,.visit .wrap{grid-template-columns:1fr;gap:30px;padding-top:60px;padding-bottom:60px}
+.lead{padding-top:60px;padding-bottom:34px}
+.slot .time{font-size:60px}
+}
+@media (max-width:560px){
+.wrap{padding-left:18px;padding-right:18px}
+.top nav{gap:18px;font-size:16px}
+.top nav a:nth-child(2){display:none}
+dl{grid-template-columns:1fr;gap:20px}
+}
+</style>
+</head>
+<body>
+<div class="note"><div class="wrap"><span>Concept site. Half Past Six is an invented coffee shop.</span><a href="/">Designed by Red Bark Studios</a></div></div>
+<header class="hero">
+  <div class="wrap top">
+    <a class="brand" href="#top">Half Past Six</a>
+    <nav aria-label="Main"><a href="#menu">Menu</a><a href="#know">Good to know</a><a href="#visit">Visit</a></nav>
+  </div>
+  <div class="wrap stage" id="top">
+    <div>
+      <h1>The lights are on at half past six.</h1>
+      <p>Espresso, filter coffee and warm things from the oven, every day until four. Come early, or come when you can.</p>
+      <div class="acts"><a class="btn" href="#menu">See the menu</a><a class="btn line" href="#visit">Hours and location</a></div>
+      <span class="status" id="status" role="status"></span>
+    </div>
+    <svg class="cup" viewBox="0 0 520 520" role="img" aria-label="A cup of coffee seen from above, with clock hands showing half past six">
+      <circle cx="260" cy="260" r="250" fill="#ffd045"/>
+      <circle cx="260" cy="260" r="218" fill="none" stroke="#17265c" stroke-width="16" stroke-dasharray="5 109.145" stroke-dashoffset="2.5"/>
+      <path d="M392 228h50a18 18 0 0 1 18 18v28a18 18 0 0 1-18 18h-50z" fill="#fff"/>
+      <circle cx="260" cy="260" r="172" fill="#fff"/>
+      <circle cx="260" cy="260" r="148" fill="#3b2018"/>
+      <circle cx="260" cy="260" r="139" fill="none" stroke="#a5663a" stroke-width="9"/>
+      <g class="hand hour"><rect x="252" y="172" width="16" height="96" rx="8" fill="#ffd045"/></g>
+      <g class="hand minute"><rect x="255" y="132" width="10" height="136" rx="5" fill="#fff"/></g>
+      <circle cx="260" cy="260" r="13" fill="#fff"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section id="menu">
+    <div class="wrap lead"><h2>What's good, by the clock</h2><p>The full menu runs all day. These are the things we'd order at each hour.</p></div>
+    <div class="slot first" style="--c:var(--night)" data-from="390" data-to="540"><div class="wrap">
+      <div><div class="time">6:30</div><span class="now" hidden>Good right now</span></div>
+      <div><h3>Before the road</h3><p>Fast, hot and easy to hold in one hand.</p></div>
+      <ul class="menu"><li><b>Filter coffee to go</b><span>$3.00</span></li><li><b>Flat white</b><span>$4.50</span></li><li><b>Egg and cheddar roll</b><span>$6.50</span></li></ul>
+    </div></div>
+    <div class="slot" style="--c:var(--morning)" data-from="540" data-to="720"><div class="wrap">
+      <div><div class="time">9:00</div><span class="now" hidden>Good right now</span></div>
+      <div><h3>The slow table</h3><p>The rush is over and the buns are just out of the oven.</p></div>
+      <ul class="menu"><li><b>Pour-over for two</b><span>$8.00</span></li><li><b>Cardamom bun</b><span>$4.75</span></li><li><b>Cortado</b><span>$4.25</span></li></ul>
+    </div></div>
+    <div class="slot" style="--c:var(--noon)" data-from="720" data-to="900"><div class="wrap">
+      <div><div class="time">12:00</div><span class="now" hidden>Good right now</span></div>
+      <div><h3>Lunch, more or less</h3><p>A short list, made at the counter while you wait.</p></div>
+      <ul class="menu"><li><b>Tomato soup and toast</b><span>$9.00</span></li><li><b>Turkey and apple sandwich</b><span>$10.50</span></li><li><b>Iced americano</b><span>$4.00</span></li></ul>
+    </div></div>
+    <div class="slot" style="--c:var(--late)" data-from="900" data-to="960"><div class="wrap">
+      <div><div class="time">3:00</div><span class="now" hidden>Good right now</span></div>
+      <div><h3>The last hour</h3><p>Whatever is left in the pastry case goes for half price.</p></div>
+      <ul class="menu"><li><b>Affogato</b><span>$6.00</span></li><li><b>Pastry case</b><span>Half price</span></li><li><b>Decaf filter</b><span>$3.00</span></li></ul>
+    </div></div>
+  </section>
+
+  <section class="wrap know" id="know">
+    <h2>Good to know</h2>
+    <dl>
+      <div><dt>Milk</dt><dd>Whole, oat and almond, all the same price.</dd></div>
+      <div><dt>Laptops</dt><dd>Welcome. The window bar has outlets.</dd></div>
+      <div><dt>Dogs</dt><dd>Happy on the patio, and there's a water bowl by the door.</dd></div>
+      <div><dt>Allergies</dt><dd>Ask at the counter. We keep an ingredient list for everything we bake.</dd></div>
+    </dl>
+  </section>
+
+  <section class="visit" id="visit"><div class="wrap">
+    <div><h2>Come by</h2><p class="hours"><strong>Open every day</strong>6:30 am to 4:00 pm</p></div>
+    <div class="spot"><h3>Your map goes here</h3><p>On a real shop's site, this spot holds the address, a map, parking notes and a phone number you can tap to call.</p></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><p><strong>This is a concept by Red Bark Studios.</strong> The shop, menu and prices are made up to show what a small business site can look like.</p><a class="btn" href="/?service=Website#contact">Get a site for your business</a></div></footer>
+
+<script>
+const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+const part=type=>Number(parts.find(p=>p.type===type).value);
+const mins=part('hour')*60+part('minute');
+document.getElementById('status').textContent=mins>=390&&mins<960?'Open now until 4:00 pm':mins<390?'Closed now. Opens at 6:30 am today':'Closed now. Opens at 6:30 am tomorrow';
+document.querySelectorAll('.slot').forEach(slot=>{slot.querySelector('.now').hidden=!(mins>=Number(slot.dataset.from)&&mins<Number(slot.dataset.to))});
+</script>
+</body>
+</html>
