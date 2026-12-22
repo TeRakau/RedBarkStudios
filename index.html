@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formsubmit.co https://cloudflareinsights.com; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -225,11 +225,7 @@
           </div>
           <div class="brandcard"><img src="assets/cedar-badge-lockup-on-light.svg" width="360" height="240" alt="Red Bark Studios"></div>
         </div>
-        <form id="form" action="https://formsubmit.co/e12b3a1a4eb34a93ddd5ee5849e789cd" method="POST">
-          <input type="hidden" name="_subject" value="New project enquiry - Red Bark Studios">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_blacklist" value="casino, viagra, cialis, porn, escort, payday loan, loan offer, guest post, link building, backlinks, dear sir/madam, investment opportunity, cheap SEO, buy followers, mail order bride">
+        <form id="form" action="/api/contact" method="POST">
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="row">
             <label>Name<input name="name" autocomplete="name" required></label>
@@ -242,7 +238,7 @@
           <label id="humanCheck" hidden><span>Quick check: what is <span id="hq"></span>?</span><input id="human" inputmode="numeric" autocomplete="off" style="max-width:120px"></label>
           <button class="btn btn-red" type="submit" style="justify-self:start">Send message →</button>
           <p id="formStatus" role="status" aria-live="polite"></p>
-<p style="font-size:13px;color:var(--muted)">Submissions are sent through FormSubmit to my inbox and used only to reply to you. <a href="/privacy.html" style="text-decoration:underline">Privacy policy</a></p>
+<p style="font-size:13px;color:var(--muted)">Submissions are sent to my inbox and used only to reply to you. <a href="/privacy.html" style="text-decoration:underline">Privacy policy</a></p>
         </form>
       </div>
     </div>
@@ -264,7 +260,7 @@
 
 <script src="/assets/site.js?v=20261221b"></script>
 <script>
-// Sends to FormSubmit's AJAX endpoint. Bot checks: honeypot, minimum fill time, and a random sum.
+// Sends to the contact Worker. Bot checks: honeypot, minimum fill time, and a random sum.
 const form=document.getElementById("form"),fstat=document.getElementById("formStatus"),human=document.getElementById("human"),hq=document.getElementById("hq");
 document.getElementById('humanCheck').hidden=false;human.required=true;
 const loaded=Date.now();let ans;
@@ -280,7 +276,7 @@ form.onsubmit=async e=>{
   const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),20000);
   try{
     const fd=new FormData(form);
-    const r=await fetch('https://formsubmit.co/ajax/e12b3a1a4eb34a93ddd5ee5849e789cd',{method:'POST',headers:{Accept:'application/json'},body:fd,signal:stop.signal});
+    const r=await fetch('/api/contact',{method:'POST',headers:{Accept:'application/json'},body:fd,signal:stop.signal});
     const j=await r.json().catch(err=>{if(stop.signal.aborted)throw err;return {}});
     if(r.ok&&String(j.success)==='true'){say('ok',"Thanks — your message was submitted. If you don't hear back, please email hello@redbarkstudios.com.");form.reset();newQ();location.assign('/thanks.html')}
     else say('err',(j.message?j.message+' ':'Something went wrong. ')+'You can also email hello@redbarkstudios.com directly.');

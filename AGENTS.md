@@ -1,26 +1,28 @@
 # Red Bark Studios website
 
-The public website for Red Bark Studios (redbarkstudios.com): a static HTML, CSS and JavaScript site with no build step, served by GitHub Pages. Pages cover web design and short-form video clipping, plus a contact form that submits through FormSubmit.
+The public website for Red Bark Studios (redbarkstudios.com): a static HTML, CSS and JavaScript site with no build step, served by GitHub Pages. Pages cover web design and short-form video clipping, plus a contact form that submits to a small Cloudflare Worker.
 
 ## Layout
 
 - `index.html` (home and contact form), `web-design.html`, `clipping.html`, `privacy.html`, `terms.html`, `404.html`, `thanks.html` (noindex page shown after a successful form send, used as the Google Ads conversion page; keep it out of sitemap.xml).
 - `concepts/`: sample sites for invented businesses, linked from the Work section. Each is self-contained, labeled as a concept, `noindex` and left out of `sitemap.xml`.
 - `assets/site.css` and `assets/site.js`: shared styles and script.
-- `CNAME`, `robots.txt`, `sitemap.xml`, `.well-known/security.txt`: domain, search and security contact settings. `_config.yml` keeps NOTES.md, AGENTS.md, CLAUDE.md, GEMINI.md and `tests/` off the live site; add any new internal file to its `exclude` list. Keep `sitemap.xml` in step when pages are added or removed.
+- `CNAME`, `robots.txt`, `sitemap.xml`, `.well-known/security.txt`: domain, search and security contact settings. `_config.yml` keeps NOTES.md, AGENTS.md, CLAUDE.md, GEMINI.md, `tests/` and `worker/` off the live site; add any new internal file to its `exclude` list. Keep `sitemap.xml` in step when pages are added or removed.
 - Cloudflare and browsers cache `assets/` for 4 hours. When `site.css` or `site.js` changes, update the `?v=` date on its link in `index.html`, `web-design.html` and `clipping.html`. Give replaced images a new file name.
-- `tests/contact.test.cjs`: tests the contact form script that is embedded in `index.html`.
+- `tests/contact.test.cjs`: tests the contact form script that is embedded in `index.html`. `tests/worker.test.mjs` tests the Worker.
+- `worker/`: the Cloudflare Worker that answers `redbarkstudios.com/api/contact` and emails each message. GitHub Pages does not deploy it. The inbox address is the Cloudflare secret `CONTACT_TO` and must never be committed.
 
 ## Build and test
 
-- `node --test tests/contact.test.cjs` runs the contact form test (Node 18 or newer, no dependencies).
+- `node --test tests/contact.test.cjs tests/worker.test.mjs` runs the contact form tests (no dependencies).
+- After changing `worker/`, the owner deploys it with `npx wrangler deploy` from that folder.
 - There is no build step. Open `index.html` in a browser to check layout changes.
 
 ## Project conventions
 
 - This repo is public. Never commit secrets, private client names, internal pricing notes or private contact details.
 - The business name is written "Red Bark Studios" (with spaces) in visible text. The domain stays redbarkstudios.com.
-- The contact form posts to FormSubmit. Keep the honeypot field and the human check working, and re-run the contact test after touching the form script in `index.html`.
+- The contact form posts to `/api/contact`. Deploy the Worker before publishing a form change that depends on it. Keep the honeypot field and the human check working, and re-run the contact test after touching the form script in `index.html`.
 - Keep the site static and dependency-free. Do not add trackers, analytics or third-party scripts without asking, and update `privacy.html` if you do.
 - Do not change `CNAME` unless the domain changes.
 

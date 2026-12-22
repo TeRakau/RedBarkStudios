@@ -78,3 +78,9 @@ Append one entry per session, newest last. Format:
 ## 2026-12-21 (Claude, contact form time limit)
 - Done: the contact form gives up after 20 seconds and shows the email address, because the owner saw a send stay on "Sending…". tests/contact.test.cjs covers it.
 - Unfinished: why that send hung is not confirmed. FormSubmit's site and preflight answered in under a second just afterwards. Delivery to the inbox still needs a successful test.
+
+## 2026-12-21 (Claude, contact form on Cloudflare)
+- Why: a test sent straight to FormSubmit's AJAX endpoint got no answer in 60 seconds, so the form no longer uses FormSubmit.
+- Done: `worker/contact.mjs` answers `/api/contact`, checks the message and emails it through Cloudflare. The form, privacy policy, security headers and tests match. Spam phrases now live in the Worker and match whole words, because "cialis" used to match "specialist".
+- Unfinished: the owner must sign in to Cloudflare, set the `CONTACT_TO` secret to an address verified in Email Routing and deploy the Worker BEFORE this change is merged. Then send one real test.
+- Watch out for: the Worker sends from contact-form@redbarkstudios.com, so the Gmail filter for submissions@formsubmit.co does not cover it.
