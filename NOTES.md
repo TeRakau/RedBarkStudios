@@ -74,3 +74,7 @@ Append one entry per session, newest last. Format:
 ## 2026-12-21 (Claude, coffee shop concept)
 - Done: concepts/coffee-shop.html, a sample site for an invented shop called Half Past Six. Linked from a wide Work tile and the web design page. The menu highlights the current time slot and the open status uses Utah time.
 - Watch out for: the shop, menu and prices are made up, so keep the concept labels and noindex. The tile image is a screenshot, so retake it under a new file name if the hero changes.
+
+## 2026-12-21 (Claude, contact form time limit)
+- Done: the contact form gives up after 20 seconds and shows the email address, because the owner saw a send stay on "Sending…". tests/contact.test.cjs covers it.
+- Unfinished: why that send hung is not confirmed. FormSubmit's site and preflight answered in under a second just afterwards. Delivery to the inbox still needs a successful test.

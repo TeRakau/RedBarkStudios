@@ -277,13 +277,15 @@ form.onsubmit=async e=>{
   if(Date.now()-loaded<3000)return say('err','That was quick. Please take a second and try again.');
   if(parseInt(human.value,10)!==ans){say('err','The quick check answer is wrong. Try the new one.');newQ();human.focus();return}
   const btn=form.querySelector('button');btn.disabled=true;say('','Sending…');
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),20000);
   try{
     const fd=new FormData(form);
-    const r=await fetch('https://formsubmit.co/ajax/e12b3a1a4eb34a93ddd5ee5849e789cd',{method:'POST',headers:{Accept:'application/json'},body:fd});
-    const j=await r.json().catch(()=>({}));
+    const r=await fetch('https://formsubmit.co/ajax/e12b3a1a4eb34a93ddd5ee5849e789cd',{method:'POST',headers:{Accept:'application/json'},body:fd,signal:stop.signal});
+    const j=await r.json().catch(err=>{if(stop.signal.aborted)throw err;return {}});
     if(r.ok&&String(j.success)==='true'){say('ok',"Thanks — your message was submitted. If you don't hear back, please email hello@redbarkstudios.com.");form.reset();newQ();location.assign('/thanks.html')}
     else say('err',(j.message?j.message+' ':'Something went wrong. ')+'You can also email hello@redbarkstudios.com directly.');
-  }catch(_){say('err','Could not send. Please email hello@redbarkstudios.com directly.')}
+  }catch(_){say('err',stop.signal.aborted?"This is taking too long, so I can't tell if your message arrived. Please email hello@redbarkstudios.com directly.":'Could not send. Please email hello@redbarkstudios.com directly.')}
+  clearTimeout(timer);
   btn.disabled=false;
 };
 </script>
