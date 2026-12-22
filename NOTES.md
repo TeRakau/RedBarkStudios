@@ -57,3 +57,10 @@ Append one entry per session, newest last. Format:
 ## 2026-12-06 (Claude, thank-you page)
 - Added thanks.html (noindex, not in sitemap.xml). After FormSubmit confirms a send, the form script goes to /thanks.html, so Google Ads can use redbarkstudios.com/thanks.html as the "request received" page. tests/contact.test.cjs checks the redirect.
 - Google Ads only counts those visits if the Google tag is on the site. It is not installed: it is a third-party script, needs CSP changes and a privacy.html update, and the owner has not approved it yet.
+
+## 2026-12-21 (Claude, site review fixes)
+- Done: #contact has scroll-margin-top so the sticky header no longer covers the form labels. Links can preselect the form's service with /?service=<option text>#contact (assets/site.js ignores unknown values); the clipping and web design pages use it.
+- Done: free sample clip offer added to clipping.html and free site review to web-design.html. "Most popular" badges replaced with "Best value per clip" and "Recommended". One-off packages say "2 rounds of revisions included" to match terms.html.
+- Done: Work tiles show real frames from assets/work/ (public covers of the linked clips, plus a screenshot of this site). Replace the image when a tile's link changes. The Dune frame is only 360px wide and has Instagram's play button baked in; swap it for a frame from the original render.
+- Done: hero shows without a fade-in, stronger focus outline, contrast fixes, autocomplete on name and email, larger footer links, clickable email on thanks.html, privacy date set to its last wording change.
+- Unfinished: testimonials still need real reviews from the owner. The monthly Creator Clipping plan still says "Revisions included" because terms.html sets a limit per project, not per month.
