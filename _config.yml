@@ -6,3 +6,4 @@ exclude:
   - CLAUDE.md
   - GEMINI.md
   - tests
+  - worker

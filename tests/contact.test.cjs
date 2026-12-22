@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const html = fs.readFileSync('index.html', 'utf8');
-const script = html.match(/<script>\s*\/\/ Sends to FormSubmit[\s\S]*?<\/script>/)[0]
+const script = html.match(/<script>\s*\/\/ Sends to the contact Worker[\s\S]*?<\/script>/)[0]
   .replace(/^<script>/, '').replace(/<\/script>$/, '');
 
 function setup(response, extra = {}) {
