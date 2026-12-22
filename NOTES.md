@@ -64,3 +64,9 @@ Append one entry per session, newest last. Format:
 - Done: Work tiles show real frames from assets/work/ (public covers of the linked clips, plus a screenshot of this site). Replace the image when a tile's link changes. The Dune frame is only 360px wide and has Instagram's play button baked in; swap it for a frame from the original render.
 - Done: hero shows without a fade-in, stronger focus outline, contrast fixes, autocomplete on name and email, larger footer links, clickable email on thanks.html, privacy date set to its last wording change.
 - Unfinished: testimonials still need real reviews from the owner. The monthly Creator Clipping plan still says "Revisions included" because terms.html sets a limit per project, not per month.
+
+## 2026-12-21 (Claude, monthly revisions and caching)
+- Done: monthly Creator Clipping now says "1 round of revisions per clip" on index.html, clipping.html and terms.html (owner's decision). One-off projects stay at 2 rounds.
+- Done: site.css and site.js links carry ?v=20261221, because Cloudflare kept serving the old files for up to 4 hours after the last merge. See AGENTS.md for when to change it.
+- Done: the Dune tile uses a frame from the original 1080x1920 render.
+- Unfinished: testimonials still need real reviews from the owner.
