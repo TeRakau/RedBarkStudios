@@ -70,3 +70,7 @@ Append one entry per session, newest last. Format:
 - Done: site.css and site.js links carry ?v=20261221, because Cloudflare kept serving the old files for up to 4 hours after the last merge. See AGENTS.md for when to change it.
 - Done: the Dune tile uses a frame from the original 1080x1920 render.
 - Unfinished: testimonials still need real reviews from the owner.
+
+## 2026-12-21 (Claude, coffee shop concept)
+- Done: concepts/coffee-shop.html, a sample site for an invented shop called Half Past Six. Linked from a wide Work tile and the web design page. The menu highlights the current time slot and the open status uses Utah time.
+- Watch out for: the shop, menu and prices are made up, so keep the concept labels and noindex. The tile image is a screenshot, so retake it under a new file name if the hero changes.

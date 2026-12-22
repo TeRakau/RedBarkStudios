@@ -5,6 +5,7 @@ The public website for Red Bark Studios (redbarkstudios.com): a static HTML, CSS
 ## Layout
 
 - `index.html` (home and contact form), `web-design.html`, `clipping.html`, `privacy.html`, `terms.html`, `404.html`, `thanks.html` (noindex page shown after a successful form send, used as the Google Ads conversion page; keep it out of sitemap.xml).
+- `concepts/`: sample sites for invented businesses, linked from the Work section. Each is self-contained, labeled as a concept, `noindex` and left out of `sitemap.xml`.
 - `assets/site.css` and `assets/site.js`: shared styles and script.
 - `CNAME`, `robots.txt`, `sitemap.xml`, `.well-known/security.txt`: domain, search and security contact settings. `_config.yml` keeps NOTES.md, AGENTS.md, CLAUDE.md, GEMINI.md and `tests/` off the live site; add any new internal file to its `exclude` list. Keep `sitemap.xml` in step when pages are added or removed.
 - Cloudflare and browsers cache `assets/` for 4 hours. When `site.css` or `site.js` changes, update the `?v=` date on its link in `index.html`, `web-design.html` and `clipping.html`. Give replaced images a new file name.
