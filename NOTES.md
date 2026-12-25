@@ -84,3 +84,8 @@ Append one entry per session, newest last. Format:
 - Done: `worker/contact.mjs` answers `/api/contact`, checks the message and emails it through Cloudflare. The form, privacy policy, security headers and tests match. Spam phrases now live in the Worker and match whole words, because "cialis" used to match "specialist".
 - Deployed and tested on December 22, 2026: the `CONTACT_TO` secret is set, the Worker answers on the live site, and one real test reached the owner's inbox. Changes to `worker/` do not deploy on merge; run `wrangler deploy` from `worker/`.
 - Watch out for: the Worker sends from contact-form@redbarkstudios.com, so the Gmail filter for submissions@formsubmit.co does not cover it.
+
+## 2026-12-25 (Claude, form spam protection)
+- Done: the Worker now requires a matching Origin header, checks the service list, rejects web addresses in the name field, filters known spam and SEO pitches, sends repeated messages once, and logs only the reason for a rejection. Turnstile is supported but off until a site key is set in `index.html` (`data-sitekey`) and the `TURNSTILE_SECRET` secret is set on the Worker.
+- Unfinished: deploy the Worker after merging. Before turning Turnstile on, add it to `privacy.html`, publish the site key first and set the secret second.
+- Watch out for: a new service option must be added to both `index.html` and `SERVICES` in `worker/contact.mjs` (a test checks this). In Cloudflare, AI Crawler Training set to "Block" also blocks Googlebot and Bingbot.
