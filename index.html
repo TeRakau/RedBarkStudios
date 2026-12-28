@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +10,7 @@
 <meta name="description" content="Red Bark Studios is a Layton, Utah studio that builds fast, sharp websites for small businesses and cuts long-form content into short-form clips that get views.">
 <link rel="canonical" href="https://redbarkstudios.com/">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="icon" href="assets/cedar-badge-mark-on-dark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/cedar-badge-mark-on-light.png">
@@ -228,14 +229,15 @@
         <form id="form" action="/api/contact" method="POST">
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="row">
-            <label>Name<input name="name" autocomplete="name" required></label>
-            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
           </div>
           <label>What do you need?
             <select name="service"><option>Website</option><option>Landing page</option><option>Clipping / clip pack</option><option>Custom multimedia</option><option>Monthly plan</option><option>Free sample clip</option><option>Free website review</option><option>Something else</option></select>
           </label>
-          <label>Project details<textarea name="message" required placeholder="Links, goals, timeline, budget…"></textarea></label>
+          <label>Project details<textarea name="message" maxlength="5000" required placeholder="Links, goals, timeline, budget…"></textarea></label>
           <label id="humanCheck" hidden><span>Quick check: what is <span id="hq"></span>?</span><input id="human" inputmode="numeric" autocomplete="off" style="max-width:120px"></label>
+          <div class="cf-turnstile" data-sitekey="" data-theme="dark" hidden></div>
           <button class="btn btn-red" type="submit" style="justify-self:start">Send message →</button>
           <p id="formStatus" role="status" aria-live="polite"></p>
 <p style="font-size:13px;color:var(--muted)">Submissions are sent to my inbox and used only to reply to you. <a href="/privacy.html" style="text-decoration:underline">Privacy policy</a></p>
@@ -262,7 +264,9 @@
 <script>
 // Sends to the contact Worker. Bot checks: honeypot, minimum fill time, and a random sum.
 const form=document.getElementById("form"),fstat=document.getElementById("formStatus"),human=document.getElementById("human"),hq=document.getElementById("hq");
-document.getElementById('humanCheck').hidden=false;human.required=true;
+const widget=document.querySelector('.cf-turnstile'),turnstileOn=Boolean(widget&&widget.dataset.sitekey);
+if(turnstileOn){widget.hidden=false;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';s.async=true;document.head.append(s)}
+else{document.getElementById('humanCheck').hidden=false;human.required=true}
 const loaded=Date.now();let ans;
 function newQ(){const a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*8);ans=a+b;hq.textContent=a+' + '+b;human.value=''}
 newQ();
@@ -271,17 +275,19 @@ form.onsubmit=async e=>{
   e.preventDefault();
   if(form._honey.value)return;
   if(Date.now()-loaded<3000)return say('err','That was quick. Please take a second and try again.');
-  if(parseInt(human.value,10)!==ans){say('err','The quick check answer is wrong. Try the new one.');newQ();human.focus();return}
+  if(!turnstileOn&&parseInt(human.value,10)!==ans){say('err','The quick check answer is wrong. Try the new one.');newQ();human.focus();return}
   const btn=form.querySelector('button');btn.disabled=true;say('','Sending…');
   const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),20000);
   try{
     const fd=new FormData(form);
+    fd.append('_elapsed',Date.now()-loaded);
     const r=await fetch('/api/contact',{method:'POST',headers:{Accept:'application/json'},body:fd,signal:stop.signal});
     const j=await r.json().catch(err=>{if(stop.signal.aborted)throw err;return {}});
     if(r.ok&&String(j.success)==='true'){say('ok',"Thanks — your message was submitted. If you don't hear back, please email hello@redbarkstudios.com.");form.reset();newQ();location.assign('/thanks.html')}
     else say('err',(j.message?j.message+' ':'Something went wrong. ')+'You can also email hello@redbarkstudios.com directly.');
   }catch(_){say('err',stop.signal.aborted?"This is taking too long, so I can't tell if your message arrived. Please email hello@redbarkstudios.com directly.":'Could not send. Please email hello@redbarkstudios.com directly.')}
   clearTimeout(timer);
+  if(turnstileOn&&typeof turnstile!=='undefined')turnstile.reset();
   btn.disabled=false;
 };
 </script>
